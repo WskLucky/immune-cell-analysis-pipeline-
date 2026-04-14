@@ -98,3 +98,8 @@ Initializes the SQLite database and ingests `data/cell-count.csv`. Run directly 
 Queries the database to compute the relative frequency of each cell population per sample. Uses a SQL window function (`SUM(count) OVER (PARTITION BY sample_id)`) to compute per-sample totals while preserving row-level granularity, allowing percentage calculations without requiring a separate aggregation and join step. Compared to a GROUP BY or CTE-based approach, the window function expresses the aggregation inline with the original dataset, avoiding the need for a separate re-join to restore row-level detail. Writes results to `outputs/frequency_summary.csv`.
  
 Output columns: `sample`, `total_count`, `population`, `count`, `percentage`.
+
+### `analysis/responder_analysis.py`
+Reads the frequency summary CSV produced by `cell_population_frequencies.py` and joins it with sample metadata from the database to filter down to melanoma patients treated with miraclib (PBMC samples only). The percentages come from the summary table; the database is only consulted for the metadata columns needed to filter (condition, treatment, sample_type, response). Compares the relative frequency of each immune cell population between responders and non-responders using the Mann-Whitney U test rather than a t-test, because it makes no assumption about normality, which is appropriate for percentage data where the distribution shape is unknown. Produces a boxplot grid and a CSV of per-population test results.
+ 
+Outputs: `outputs/responder_boxplots.png`, `outputs/statistical_results.csv`.

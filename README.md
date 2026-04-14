@@ -103,3 +103,6 @@ Output columns: `sample`, `total_count`, `population`, `count`, `percentage`.
 Reads the frequency summary CSV produced by `cell_population_frequencies.py` and joins it with sample metadata from the database to filter down to melanoma patients treated with miraclib (PBMC samples only). The percentages come from the summary table; the database is only consulted for the metadata columns needed to filter (condition, treatment, sample_type, response). Compares the relative frequency of each immune cell population between responders and non-responders using the Mann-Whitney U test rather than a t-test, because it makes no assumption about normality, which is appropriate for percentage data where the distribution shape is unknown. Produces a boxplot grid and a CSV of per-population test results.
  
 Outputs: `outputs/responder_boxplots.png`, `outputs/statistical_results.csv`.
+
+### `analysis/baseline_subset_analysis.py`
+Identifies all melanoma PBMC samples at baseline (time_from_treatment_start = 0) from patients treated with miraclib. Reports the number of samples per project, subjects by response, subjects by sex, and the average B cell count for male responders at baseline. Writes a formatted summary to `outputs/baseline_subset_results.txt`.

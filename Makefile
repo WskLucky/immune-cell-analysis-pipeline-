@@ -7,3 +7,4 @@ pipeline:
 	python load_data.py
 	python analysis/cell_population_frequencies.py
 	python analysis/responder_analysis.py
+	python analysis/baseline_subset_analysis.py

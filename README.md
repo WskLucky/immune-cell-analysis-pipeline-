@@ -88,3 +88,13 @@ Wide format is convenient for humans reading a spreadsheet, but it encodes struc
 | New projects | `project` column on `subjects` partitions naturally |
 | Patient-level analytics | `subjects` table isolates demographics from sample data |
 | Fast filtering | Indexes on `sample_id`, `subject_id`, `project`, `population_name` |
+
+## Code Structure
+ 
+### `load_data.py`
+Initializes the SQLite database and ingests `data/cell-count.csv`. Run directly with `python load_data.py`. Drops and recreates the database on each run so the pipeline is fully reproducible.
+ 
+### `analysis/cell_population_frequencies.py`
+Queries the database to compute the relative frequency of each cell population per sample. Uses a SQL window function (`SUM(count) OVER (PARTITION BY sample_id)`) to compute per-sample totals while preserving row-level granularity, allowing percentage calculations without requiring a separate aggregation and join step. Compared to a GROUP BY or CTE-based approach, the window function expresses the aggregation inline with the original dataset, avoiding the need for a separate re-join to restore row-level detail. Writes results to `outputs/frequency_summary.csv`.
+ 
+Output columns: `sample`, `total_count`, `population`, `count`, `percentage`.

@@ -5,3 +5,4 @@ setup:
 
 pipeline:
 	python load_data.py
+	python analysis/cell_population_frequencies.py

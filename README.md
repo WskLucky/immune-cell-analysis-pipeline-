@@ -106,3 +106,12 @@ Outputs: `outputs/responder_boxplots.png`, `outputs/statistical_results.csv`.
 
 ### `analysis/baseline_subset_analysis.py`
 Identifies all melanoma PBMC samples at baseline (time_from_treatment_start = 0) from patients treated with miraclib. Reports the number of samples per project, subjects by response, subjects by sex, and the average B cell count for male responders at baseline. Writes a formatted summary to `outputs/baseline_subset_results.txt`.
+
+### `dashboard/app.py`
+A Dash application with three tabs, one per analysis part. Reads exclusively from pre-computed pipeline outputs (it does not requery the database or recompute anything). Dash was chosen over Streamlit because it offers explicit layout control, proper multi-tab structure, and a clean server model that fits naturally with `make dashboard`.
+ 
+- **Frequency Summary** — filterable, sortable table of all cell population frequencies, with dropdowns for condition, treatment, and population
+- **Responder Analysis** — the boxplot image, summary stat badges, and the full statistical results table with significance highlighted
+- **Baseline Subset** — key numbers as stat badges and the average B cell count for male responders at baseline
+ 
+Run with `make dashboard`, then open `http://localhost:8050`.

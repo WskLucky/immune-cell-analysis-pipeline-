@@ -2,3 +2,5 @@ pandas==2.2.2
 scipy==1.17.1
 matplotlib==3.10.8
 seaborn==0.13.2
+dash==2.18.2
+plotly==6.0.1

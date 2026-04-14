@@ -4,12 +4,102 @@ This project builds a full data pipeline to analyze immune cell population dynam
 
 ---
 
-## Setup & Usage
+## Prerequisites
 
+- **Python 3.8 or higher**
+- **pip** package manager
+- **Make** (optional, for Makefile commands)
+
+---
+
+## Setup & Installation
+
+### 1. Clone the repository
 ```bash
-make setup     # install dependencies
-make pipeline  # run the full data pipeline
+git clone https://github.com/WskLucky/immune-cell-analysis-pipeline.git
+cd immune-cell-analysis-pipeline
 ```
+
+### 2. Install dependencies
+```bash
+make setup
+```
+
+Or manually install with pip:
+```bash
+pip install -r requirements.txt
+```
+
+The project requires:
+- **pandas** — data manipulation and CSV parsing
+- **scipy** — statistical analysis
+- **matplotlib** & **seaborn** — visualization
+- **dash** & **plotly** — interactive dashboard
+
+---
+
+## Running on GitHub Codespaces
+
+This project is fully compatible with GitHub Codespaces. To run the complete pipeline:
+
+1. **Create a Codespace** from the GitHub repository
+2. **Install dependencies:**
+   ```bash
+   make setup
+   ```
+3. **Run the entire pipeline:**
+   ```bash
+   make pipeline
+   ```
+   This will initialize the database, load data, and generate all analysis outputs to `outputs/`.
+4. **Launch the dashboard:**
+   ```bash
+   make dashboard
+   ```
+   The dashboard will be accessible via a forwarded URL provided by Codespaces (typically `http://127.0.0.1:8050`).
+
+---
+
+## Running the Pipeline Locally
+
+### Full pipeline (data loading + analysis)
+```bash
+make pipeline
+```
+
+This runs in sequence:
+1. `python load_data.py` — Creates SQLite database from CSV data
+2. `python analysis/cell_population_frequencies.py` — Computes cell frequencies
+3. `python analysis/responder_analysis.py` — Analyzes treatment response
+4. `python analysis/baseline_subset_analysis.py` — Computes baseline subsets
+
+Output files are saved to `outputs/`.
+
+### Individual steps
+
+Load and initialize the database:
+```bash
+python load_data.py
+```
+
+Run a specific analysis:
+```bash
+python analysis/cell_population_frequencies.py
+python analysis/responder_analysis.py
+python analysis/baseline_subset_analysis.py
+```
+
+### Launch dashboard
+```bash
+make dashboard
+```
+
+Open your browser to `http://127.0.0.1:8050/` to explore:
+- **Frequency Summary** — Filterable table of cell population frequencies
+- **Responder Analysis** — Boxplots and statistical test results
+- **Baseline Subset** — Baseline query results
+
+---
 
 ## Database Schema
 
@@ -114,4 +204,8 @@ A Dash application with three tabs, one per analysis part. Reads exclusively fro
 - **Responder Analysis** — the boxplot image, summary stat badges, and the full statistical results table with significance highlighted
 - **Baseline Subset** — key numbers as stat badges and the average B cell count for male responders at baseline
  
-Run with `make dashboard`, then open `http://localhost:8050`.
+Run with `make dashboard`
+
+Then open the URL provided by your environment:
+- Local: http://127.0.0.1:8050/
+- Codespaces: use the forwarded port URL
